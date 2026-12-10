@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Storytelling Through Photography — Course Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f3f1ec;
+      --text: #1c1b18;
+      --text-muted: #5c5952;
+      --accent: #b85d3b;
+      --accent-dark: #944629;
+      --accent-soft: #f6e8e2;
+      --border: #e5e1d8;
+      --shadow: 0 8px 28px rgba(28, 27, 24, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1f1d1a 0%, #332c25 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(184, 93, 59, 0.25);
+      border: 1px solid rgba(235, 146, 112, 0.45);
+      color: #f6b69d;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 820px;
+    }
+
+    .hero p {
+      color: #d6d2c9;
+      max-width: 720px;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #b5afa3;
+      display: block;
+    }
+
+    .meta-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e9e5dc;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.8rem;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--text);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .clo-item {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.15rem 1.35rem;
+      border-radius: 10px;
+    }
+
+    .clo-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    td {
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Detailed Week Modules */
+    .week-tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .week-panel {
+      display: none;
+    }
+
+    .week-panel.active {
+      display: block;
+    }
+
+    .week-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+      margin-top: 0.75rem;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+      margin-top: 1.4rem;
+    }
+
+    .comp-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    ul.clean-list strong {
+      color: var(--text);
+    }
+
+    .rubric-bar {
+      margin-top: 0.75rem;
+    }
+
+    .rubric-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+
+    .rubric-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #1f1d1a;
+      color: #b5afa3;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">📷 <span>Visual Storytelling</span> Course</a>
+      <nav>
+        <ul>
+          <li><a href="#overview">Overview & CLOs</a></li>
+          <li><a href="#syllabus">6-Week Syllabus</a></li>
+          <li><a href="#assessment">Assessment</a></li>
+          <li><a href="#detailed-weeks">Weeks 2 & 3 Modules</a></li>
+          <li><a href="#materials">Materials & Policies</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <span class="badge">Vietnam National University • Vietnam - Japan University</span>
+      <h1>Visual Storytelling Through Photography</h1>
+      <p>
+        A 6-week beginner-friendly online course designed to help university students master foundational photography techniques and use composition, light, and color to communicate compelling narratives and human emotions.
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-box">
+          <span class="meta-label">Duration & Mode</span>
+          <span class="meta-value">6 Weeks • Online Learning</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Target Learners</span>
+          <span class="meta-value">University Students (18–22)</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Learner Level</span>
+          <span class="meta-value">Beginners (No prior exp.)</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Required Tools</span>
+          <span class="meta-value">Smartphone/Camera & Canva</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#detailed-weeks" class="btn btn-primary">Explore Weeks 2 & 3 Lessons</a>
+        <a href="Visual_Storytelling_Through_Photography_Syllabus.pdf" target="_blank" class="btn btn-outline">📄 View Full Syllabus (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Section 1: Overview & CLOs -->
+    <section id="overview">
+      <div class="section-header">
+        <span class="section-kicker">Course Foundation</span>
+        <h2>Course Goals & Learning Outcomes (CLOs)</h2>
+        <p>Structured using Bloom's Taxonomy across Knowledge, Skills, and Autonomy & Responsibility.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h3>Course Objectives</h3>
+        <p style="color: var(--text-muted);">
+          This course introduces university students to the fundamental principles of photography and visual storytelling. Through interactive lessons, practical photography challenges, and creative assignments, learners develop visual literacy, creativity, and critical thinking—culminating in a cohesive personal photo story project while practicing ethical image creation and sharing.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="clo-item">
+          <span class="clo-tag">CLO1 • Knowledge (Understand)</span>
+          <p><strong>Explain</strong> the fundamental principles of photography and visual storytelling, including composition, lighting, color, and visual communication.</p>
+        </div>
+        <div class="clo-item">
+          <span class="clo-tag">CLO2 • Skill (Apply)</span>
+          <p><strong>Apply</strong> basic photography techniques, including composition, framing, and camera positioning, to create meaningful photographs.</p>
+        </div>
+        <div class="clo-item">
+          <span class="clo-tag">CLO3 • Skill (Analyze)</span>
+          <p><strong>Analyze</strong> how visual elements, such as lighting, color, and composition, influence the mood, meaning, and message of photographs.</p>
+        </div>
+        <div class="clo-item">
+          <span class="clo-tag">CLO4 • Skill (Create)</span>
+          <p><strong>Create</strong> a coherent photo story using a series of photographs to communicate a clear narrative or message.</p>
+        </div>
+        <div class="clo-item" style="grid-column: 1 / -1;">
+          <span class="clo-tag">CLO5 • Autonomy & Responsibility (Evaluate)</span>
+          <p><strong>Evaluate</strong> photography projects using appropriate criteria, provide constructive peer feedback, and demonstrate responsible practices in capturing and sharing images.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 6-Week Syllabus -->
+    <section id="syllabus">
+      <div class="section-header">
+        <span class="section-kicker">Course Roadmap</span>
+        <h2>6-Week Course Syllabus & Teaching Schedule</h2>
+        <p>Complete weekly breakdown of topics, teaching methods, and learning deliverables.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 90px;">Week</th>
+              <th style="width: 200px;">Main Content</th>
+              <th>Key Topics</th>
+              <th>Teaching & Learning Activities</th>
+              <th>Weekly Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Week 1</strong></td>
+              <td>Introduction to Visual Storytelling</td>
+              <td>1.1 Understanding visual storytelling<br>1.2 Role of photography in communication<br>1.3 Exploring examples of photo stories</td>
+              <td>Online lecture, visual analysis, class discussion</td>
+              <td>Analyze one photograph and identify the message it communicates.</td>
+            </tr>
+            <tr style="background: #fdf8f6;">
+              <td><strong>Week 2 ★</strong></td>
+              <td><strong>Photography Composition</strong><br><small style="color:var(--accent);">(Detailed Module Below)</small></td>
+              <td>2.1 Elements of photographic composition<br>2.2 Rule of thirds, leading lines, and framing<br>2.3 Camera angles and perspectives</td>
+              <td>Lecture, visual demonstrations, hands-on photography practice</td>
+              <td>Campus Life Photo Series (3–5 images) + 150–200 word reflection.</td>
+            </tr>
+            <tr style="background: #fdf8f6;">
+              <td><strong>Week 3 ★</strong></td>
+              <td><strong>Light, Color, and Emotion</strong><br><small style="color:var(--accent);">(Detailed Module Below)</small></td>
+              <td>3.1 Understanding natural and artificial light<br>3.2 Color, contrast, and visual mood<br>3.3 Using light and color to communicate emotions</td>
+              <td>Online lecture, image analysis, practical lighting activities</td>
+              <td>Dual-Lighting Storytelling Challenge (2 photos) + reflection.</td>
+            </tr>
+            <tr>
+              <td><strong>Week 4</strong></td>
+              <td>Storytelling Techniques in Photography</td>
+              <td>4.1 Developing a visual narrative<br>4.2 Creating a sequence of photographs<br>4.3 Connecting images to communicate a message</td>
+              <td>Demonstration, individual practice, peer discussion</td>
+              <td>Create a short sequence of photographs conveying a simple narrative.</td>
+            </tr>
+            <tr>
+              <td><strong>Week 5</strong></td>
+              <td>Photo Editing and Digital Presentation</td>
+              <td>5.1 Basic photo-editing techniques<br>5.2 Selecting and organizing photographs<br>5.3 Creating a digital photo presentation</td>
+              <td>Tutorial, hands-on editing (Canva/mobile), individual consultation</td>
+              <td>Edit and organize photographs for the final project.</td>
+            </tr>
+            <tr>
+              <td><strong>Week 6</strong></td>
+              <td>Creating Your Own Photo Story</td>
+              <td>6.1 Developing a final photo story<br>6.2 Presenting and explaining the project<br>6.3 Peer feedback and reflection</td>
+              <td>Project presentation, peer feedback, reflection</td>
+              <td>Submit and present the Final Photo Story project.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Assessment Framework -->
+    <section id="assessment">
+      <div class="section-header">
+        <span class="section-kicker">Evaluation</span>
+        <h2>Assessment Methods & Grading Weights</h2>
+        <p>Aligned directly with Course Learning Outcomes (CLO1 – CLO5).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Continuous Assessment — 20%</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;"><strong>Timeline:</strong> Weeks 1–6 | <strong>CLOs:</strong> CLO1, CLO2</p>
+          <p style="margin-top:0.5rem;">Short weekly exercises, in-class photography challenges, and active participation in discussions.</p>
+        </div>
+        <div class="card">
+          <h3>Photography Assignments — 25%</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;"><strong>Timeline:</strong> Weeks 2–5 | <strong>CLOs:</strong> CLO2, CLO3</p>
+          <p style="margin-top:0.5rem;">Individual photography tasks applying technical skills paired with short analytical reflections.</p>
+        </div>
+        <div class="card">
+          <h3>Peer Feedback & Reflection — 15%</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;"><strong>Timeline:</strong> Weeks 4–6 | <strong>CLOs:</strong> CLO3, CLO5</p>
+          <p style="margin-top:0.5rem;">Constructive peer review based on structured rubrics and personal self-reflection activities.</p>
+        </div>
+        <div class="card">
+          <h3>Final Photo Story Project — 40%</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem;"><strong>Timeline:</strong> Week 6 | <strong>CLOs:</strong> CLO2, CLO3, CLO4, CLO5</p>
+          <p style="margin-top:0.5rem;">Complete coherent photo story series with title, narrative description, ethical compliance, and live presentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Detailed Modules (Week 2 & Week 3) -->
+    <section id="detailed-weeks">
+      <div class="section-header">
+        <span class="section-kicker">Detailed Weekly Modules</span>
+        <h2>Weeks 2 & 3: Complete Learning Materials</h2>
+        <p>Switch between Week 2 and Week 3 below to access video lectures, slide decks, practical activities, assignments, and grading rubrics.</p>
+      </div>
+
+      <div class="week-tabs">
+        <button class="tab-btn active" onclick="openWeek('week2', this)">Week 2: Photography Composition</button>
+        <button class="tab-btn" onclick="openWeek('week3', this)">Week 3: Light, Color, and Emotion</button>
+      </div>
+
+      <!-- WEEK 2 PANEL -->
+      <div id="week2" class="week-panel active">
+        <div class="week-banner">
+          <div>
+            <span class="section-kicker">Week 2 Module</span>
+            <h3 style="font-size:1.5rem; margin-bottom:0.4rem;">Photography Composition</h3>
+            <p style="color:var(--text-muted); max-width:680px;">
+              Master essential composition principles to guide viewer focus, build strong visual structure, and understand how camera placement shapes narrative intent.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <a href="Week_2_Photography_Composition.pptx" target="_blank" class="btn btn-primary">📊 Download / Open Week 2 Slides</a>
+            <a href="https://youtu.be/oqvpbaWZ9Bc" target="_blank" class="btn btn-secondary">▶ Watch on YouTube</a>
+          </div>
+        </div>
+
+        <!-- Video + Slide Overview -->
+        <div class="grid-2">
+          <div class="card">
+            <span class="comp-label">Video Lecture • YouTube</span>
+            <h3>Tuần 2: Bố cục Nhiếp ảnh (Video Lecture)</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Video walkthrough covering Rule of Thirds, Leading Lines, Natural Framing, Camera Angles, and Week 2 Assignment prep.</p>
+            <div class="video-container">
+              <iframe src="https://www.youtube.com/embed/oqvpbaWZ9Bc" title="Week 2 Photography Composition" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="comp-label">Component 1 & 2 • Overview & Lecture Summary</span>
+            <h3>Learning Objectives & Core Concepts</h3>
+            <ul class="clean-list" style="margin-bottom:1rem;">
+              <li><strong>CLO1:</strong> Explain core principles of visual composition and balance.</li>
+              <li><strong>CLO2:</strong> Apply Rule of Thirds, leading lines, and natural framing.</li>
+              <li><strong>CLO2:</strong> Manipulate camera angles to control perspective and emotion.</li>
+            </ul>
+            <h4 style="font-size:0.98rem; margin-bottom:0.4rem;">Key Lecture Pillars (Slide Deck):</h4>
+            <ul class="clean-list">
+              <li><strong>Rule of Thirds:</strong> 3×3 grid alignment placing subjects at power intersections for dynamic balance.</li>
+              <li><strong>Leading Lines:</strong> Using paths, fences, or light beams to direct viewer attention to the focal point.</li>
+              <li><strong>Natural Framing:</strong> Enclosing subjects with doorways, arches, or foliage to add depth and intimacy.</li>
+              <li><strong>Camera Perspectives:</strong> Eye-level (empathy), High-angle (vulnerability/context), and Low-angle (power/drama).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Practice, Assignment, Materials & Assessment -->
+        <div class="component-grid">
+          <div class="card">
+            <span class="comp-label">Component 3 • Practical Activity</span>
+            <h3>In-Class Hands-On Challenge (20 Mins)</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:0.6rem;">Explore indoor or outdoor campus environments using a smartphone or camera:</p>
+            <ul class="clean-list">
+              <li><strong>Photo 1:</strong> Rule of Thirds subject alignment.</li>
+              <li><strong>Photo 2:</strong> Strong leading line guiding to the subject.</li>
+              <li><strong>Photo 3:</strong> Natural frame enclosing the focal point.</li>
+              <li><strong>Peer Review:</strong> Pair up to critique shot choices and refine framing based on instant feedback.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="comp-label">Component 4 • Weekly Assignment</span>
+            <h3>Campus Life Photo Story & Reflection</h3>
+            <ul class="clean-list">
+              <li><strong>Photo Series:</strong> Capture 3–5 images themed around campus life or daily environment combining distinct composition techniques and angles.</li>
+              <li><strong>Reflection Paper:</strong> Write a 150–200 word commentary explaining compositional choices and how camera angles enhance the story.</li>
+              <li><strong>Submission:</strong> PDF export or portal upload by End of Week 2 (Assesses CLO2 & CLO3).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="comp-label">Component 5 • Materials & Assessment</span>
+            <h3>Resources & Grading Rubric (100 pts)</h3>
+            <ul class="clean-list" style="margin-bottom:0.8rem;">
+              <li>Week 2 Lecture Slide Deck & Sample Gallery</li>
+              <li>Reading: <em>National Geographic — Subject & Composition</em></li>
+              <li>Worksheet: Mobile Editing & Framing Checklist</li>
+            </ul>
+            <div class="rubric-bar">
+              <div class="rubric-row"><span>Composition Technique (1/3, lines, frames)</span><strong>40%</strong></div>
+              <div class="rubric-row"><span>Angle & Perspective Placement</span><strong>30%</strong></div>
+              <div class="rubric-row"><span>Written Reflection Clarity</span><strong>20%</strong></div>
+              <div class="rubric-row"><span>Active Peer Evaluation</span><strong>10%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEEK 3 PANEL -->
+      <div id="week3" class="week-panel">
+        <div class="week-banner">
+          <div>
+            <span class="section-kicker">Week 3 Module</span>
+            <h3 style="font-size:1.5rem; margin-bottom:0.4rem;">Light, Color, and Emotion</h3>
+            <p style="color:var(--text-muted); max-width:680px;">
+              Explore how natural and artificial light dictate visual mood, understand emotional impacts of color palettes and contrast, and master lighting quality to elevate story depth.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <a href="Week_3_Light_Color_and_Emotion.pptx" target="_blank" class="btn btn-primary">📊 Download / Open Week 3 Slides</a>
+            <a href="https://youtu.be/ydJkbgaot44" target="_blank" class="btn btn-secondary">▶ Watch on YouTube</a>
+          </div>
+        </div>
+
+        <!-- Video + Slide Overview -->
+        <div class="grid-2">
+          <div class="card">
+            <span class="comp-label">Video Lecture • YouTube</span>
+            <h3>Tuần 3: Ánh sáng, Màu sắc, Cảm xúc (Video Lecture)</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Video walkthrough covering natural vs. artificial lighting, color temperature, tonal contrast, and emotional storytelling.</p>
+            <div class="video-container">
+              <iframe src="https://www.youtube.com/embed/ydJkbgaot44" title="Week 3 Light Color and Emotion" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="comp-label">Component 1 & 2 • Overview & Lecture Summary</span>
+            <h3>Learning Objectives & Core Concepts</h3>
+            <ul class="clean-list" style="margin-bottom:1rem;">
+              <li><strong>CLO2:</strong> Apply basic photography techniques to capture subjects under natural and artificial lighting conditions.</li>
+              <li><strong>CLO3:</strong> Analyze how direction, light quality, color, and contrast influence mood and meaning.</li>
+            </ul>
+            <h4 style="font-size:0.98rem; margin-bottom:0.4rem;">Key Lecture Pillars (Slide Deck):</h4>
+            <ul class="clean-list">
+              <li><strong>Natural vs. Artificial Light:</strong> Golden Hour warmth, Blue Hour mystery, midday contrast, and indoor tungsten/LED control.</li>
+              <li><strong>Light Directionality:</strong> Front lighting (even detail), Side lighting (texture & depth), Backlighting (silhouettes & rim light).</li>
+              <li><strong>Color Temperature:</strong> Warm tones (energy, intimacy) vs. Cool tones (calm, solitude, melancholy).</li>
+              <li><strong>Contrast & Atmosphere:</strong> High-key vs. low-key lighting and tonal range for dramatic or contemplative mood.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Practice, Assignment, Materials & Assessment -->
+        <div class="component-grid">
+          <div class="card">
+            <span class="comp-label">Component 3 • Practical Activity</span>
+            <h3>Deconstructing Lighting & Emotion in Samples</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:0.6rem;">Compare 2 contrasting photograph samples in class and discuss:</p>
+            <ul class="clean-list">
+              <li>Where is the primary light source located (front, side, back)?</li>
+              <li>Is the color temperature warm, neutral, or cool?</li>
+              <li>What specific emotion does the lighting & contrast evoke?</li>
+              <li><strong>Outcome:</strong> Develop visual literacy before shooting the weekly challenge.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="comp-label">Component 4 • Weekly Assignment</span>
+            <h3>Dual-Lighting Storytelling Challenge</h3>
+            <ul class="clean-list">
+              <li><strong>Photography Task:</strong> Shoot 2 photos of the <em>same subject</em> under 2 distinct lighting setups (e.g., Golden Hour vs. Artificial Night Light) to show a shift in atmosphere.</li>
+              <li><strong>Reflection Paper:</strong> Write a 150–200 word commentary comparing color temperatures, emotional impact, and narrative shift.</li>
+              <li><strong>Submission:</strong> Dual photo panel + PDF reflection by End of Week 3 (Assesses CLO2 & CLO3).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="comp-label">Component 5 • Materials & Assessment</span>
+            <h3>Resources & Grading Rubric (100 pts)</h3>
+            <ul class="clean-list" style="margin-bottom:0.8rem;">
+              <li>Week 3 Lecture Slides & Lighting Reference Gallery</li>
+              <li>Reading: <em>Adobe Photography Guide — Lighting & Color</em></li>
+              <li>Toolkit: Color Mood Reference Wheel & Checklist</li>
+            </ul>
+            <div class="rubric-bar">
+              <div class="rubric-row"><span>Technical Lighting & Exposure Control</span><strong>40%</strong></div>
+              <div class="rubric-row"><span>Visual & Emotional Analysis Depth</span><strong>30%</strong></div>
+              <div class="rubric-row"><span>Composition & Color Harmony</span><strong>20%</strong></div>
+              <div class="rubric-row"><span>Active Peer Feedback Participation</span><strong>10%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Learning Materials & Course Policies -->
+    <section id="materials">
+      <div class="section-header">
+        <span class="section-kicker">References & Standards</span>
+        <h2>Learning Materials & Course Policies</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Required Learning Materials & References</h3>
+          <ul class="clean-list">
+            <li><strong>International Center of Photography:</strong> <em>Focus on Photography: A Curriculum Guide</em> (Visual literacy & language of photography).</li>
+            <li><strong>Adobe:</strong> <em>Photography for Beginners: Master the Basics</em> (Composition, lighting, and editing).</li>
+            <li><strong>National Geographic Society:</strong> <em>Photography: The Basics</em> (Subject, lighting, and composition).</li>
+            <li><strong>Canadian Geographic:</strong> <em>Exploration: Photography and Videography 101</em>.</li>
+            <li>Course lecture slides, demonstration videos, and instructor-provided worksheets.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Course Policies & Ethics</h3>
+          <ul class="clean-list">
+            <li><strong>Academic Integrity & Copyright:</strong> Submit original photography work; credit any external materials properly.</li>
+            <li><strong>Privacy & Consent:</strong> Obtain permission before photographing and publishing identifiable images of other people.</li>
+            <li><strong>Responsible Use of AI:</strong> Follow instructor guidelines and clearly acknowledge any AI-assisted tools used during editing.</li>
+            <li><strong>Peer Feedback:</strong> Provide respectful, constructive, and criteria-based feedback to classmates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Visual Storytelling Through Photography</strong> • Vietnam National University — Vietnam - Japan University</p>
+    <p style="margin-top:0.35rem; font-size:0.82rem;">Course Portal • Syllabus, Lecture Slides & Video Modules (Weeks 2 & 3)</p>
+  </footer>
+
+  <script>
+    function openWeek(weekId, btnElement) {
+      document.querySelectorAll('.week-panel').forEach(panel => panel.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(weekId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+  </script>
+</body>
+</html>
